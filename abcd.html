@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NSIT Computer Center Exam</title>
+
+    <link rel="stylesheet" href="abcd.css">
+
+    <style>
+        .hidden {
+            display: none !important;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #263b32;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #bar {
+            height: 100%;
+            width: 0%;
+            background: #a8ff61;
+            transition: 0.3s;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .navigation button,
+        .submit-button {
+            padding: 14px 22px;
+            background: #087b39;
+            color: white;
+            border: 1px solid #a8ff61;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-button {
+            width: 100%;
+        }
+
+        .question-box {
+            text-align: left;
+            background: #10251c;
+            padding: 22px;
+            border-radius: 18px;
+            margin: 20px 0;
+        }
+
+        .option {
+            display: block;
+            padding: 15px;
+            margin: 12px 0;
+            background: #1c3328;
+            border: 1px solid #39835e;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .option input {
+            margin-right: 12px;
+        }
+
+        .review {
+            text-align: left;
+            background: #10251c;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .good {
+            color: #8cff79;
+        }
+
+        .bad {
+            color: #ff7777;
+        }
+
+        #review {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- ========================= -->
+    <!-- START PAGE -->
+    <!-- ========================= -->
+
+    <div class="exam-card" id="start">
+
+        <div class="hero">
+
+            <div class="code-window">
+
+                <div class="dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="code-text">
+                    <p>print</p>
+                    <p class="return">NSIT Computer </p>
+                    <p> Training Center</p>
+                </div>
+
+            </div>
+
+            <div class="python-icon">🐍</div>
+
+        </div>
+
+        <h1>NSIT Computer  training Center</h1>
+
+        <h2>Online Examination</h2>
+
+        <div class="exam-info">
+            <span>125 Questions</span>
+            <span>•</span>
+            <span>250 Marks</span>
+            <span>•</span>
+            <span>1.30 Minutes</span>
+        </div>
+
+        <p class="description">
+            
+            Please read all instructions carefully before starting.
+        </p>
+
+        <!-- Warning -->
+
+        <div class="warning-box">
+
+            <h3>⚠️ Warning</h3>
+
+            <p>
+            
+                • Do not refresh or close the examination page.
+
+• Do not switch tabs during the examination.
+
+• Select the most appropriate answer for each question.
+
+• Submit your examination before the allotted time ends.
+            </p>
+
+        </div>
+
+        <!-- Student Details -->
+
+        <div class="student-form">
+
+            <label>Enter Your Full Name</label>
+
+            <!-- IMPORTANT: ID IS student -->
+
+            <input
+                type="text"
+                id="student"
+                placeholder="Enter your full name"
+                autocomplete="off"
+            >
+
+            <button
+                id="startBtn"
+                type="button"
+                onclick="startExam()">
+
+                Start Exam
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- EXAM PAGE -->
+    <!-- ========================= -->
+
+    <div class="exam-card hidden" id="exam">
+
+        <h1>NSIT Computer  training Center</h1>
+
+        <h2>
+            Welcome, <span id="studentLabel"></span>
+        </h2>
+
+        <div class="exam-info">
+
+            <span id="qCount">Question 1 of 125</span>
+
+            <span>•</span>
+
+            <span id="clock">90:00</span>
+
+        </div>
+
+        <!-- Progress -->
+
+        <div class="progress-container">
+            <div id="bar"></div>
+        </div>
+
+        <!-- Question -->
+
+        <div class="question-box">
+
+            <h3 id="question">
+                Question will appear here
+            </h3>
+
+            <div id="options"></div>
+
+        </div>
+
+        <!-- Navigation -->
+
+        <div class="navigation">
+
+            <button
+                type="button"
+                onclick="move(-1)">
+
+                Previous
+
+            </button>
+
+            <button
+                type="button"
+                onclick="move(1)">
+
+                Next
+
+            </button>
+
+        </div>
+
+        <!-- Submit -->
+
+        <button
+            type="button"
+            class="submit-button"
+            onclick="submitExam()">
+
+            Submit Exam
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- RESULT PAGE -->
+    <!-- ========================= -->
+
+    <div class="exam-card hidden" id="result">
+
+        <h1>Exam Result</h1>
+
+        <h2>Examination Completed</h2>
+
+        <p>Student Name:</p>
+
+        <h3 id="resultName"></h3>
+
+        <div class="result-box">
+
+            <h2>Your Score</h2>
+
+            <h1 id="score">0/125</h1>
+
+            <h2 id="grade">0%</h2>
+
+            <p id="stats"></p>
+
+            <p id="duration"></p>
+
+        </div>
+
+        <h2>Answer Review</h2>
+
+        <div id="review"></div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <h3>Developed by Debu das</h3>
+
+        
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="abcd.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000d09;
+    color: white;
+    min-height: 100vh;
+}
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+/* Main Card */
+
+.exam-card {
+    width: 100%;
+    max-width: 650px;
+    background: linear-gradient(
+        145deg,
+        #061b13,
+        #00100b
+    );
+
+    border: 1px solid #286b50;
+    border-radius: 35px;
+    padding: 35px 30px;
+    text-align: center;
+
+    box-shadow: 0 0 25px rgba(0,255,150,0.08);
+}
+
+/* Hero Section */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.code-window {
+    width: 75%;
+    height: 220px;
+    background: #f1fffb;
+    border: 6px solid #25c99b;
+    border-radius: 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dots {
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.dots span {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #ff6975;
+}
+
+.dots span:nth-child(2) {
+    background: #a7ed58;
+}
+
+.dots span:nth-child(3) {
+    background: #56e8bd;
+}
+
+.code-text {
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: bold;
+    color: #b0eb62;
+    line-height: 2;
+    text-align: left;
+}
+
+.code-text .return {
+    color: #55d9bd;
+    margin-left: 30px;
+}
+
+.python-icon {
+    position: absolute;
+    left: 0;
+    top: 65px;
+    font-size: 115px;
+    z-index: 2;
+    filter: drop-shadow(0 5px 5px #001b0e);
+}
+
+/* Heading */
+
+.exam-card h1 {
+    color: #a8ff61;
+    font-size: 38px;
+    margin: 15px 0;
+    text-transform: uppercase;
+}
+
+.exam-card h2 {
+    color: #4de4b7;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+/* Exam Information */
+
+.exam-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: #e5fff4;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #d2e8df;
+    margin-bottom: 25px;
+}
+
+/* Warning Box */
+
+.warning-box {
+    background: #1c0d10;
+    border: 2px solid #a94c55;
+    border-radius: 22px;
+    padding: 22px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.warning-box h3 {
+    color: #ffb1a9;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.warning-box p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #fff0ed;
+}
+
+/* Student Form */
+
+.student-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.student-form label {
+    text-align: left;
+    color: #a8ff61;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.student-form input {
+    width: 100%;
+    padding: 20px;
+    font-size: 19px;
+    color: white;
+    background: #191919;
+    border: 2px solid #24876a;
+    border-radius: 20px;
+    outline: none;
+}
+
+.student-form input:focus {
+    border-color: #a8ff61;
+    box-shadow: 0 0 12px rgba(168,255,97,0.2);
+}
+
+.student-form input::placeholder {
+    color: #999;
+}
+
+/* Start Button */
+
+.student-form button {
+    width: 220px;
+    margin: 0 auto;
+    padding: 17px;
+    background: #07551d;
+    color: white;
+    border: 3px solid #467b27;
+    border-radius: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.student-form button:hover {
+    background: #0c8b35;
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px #31bd67;
+}
+
+/* Footer */
+
+footer {
+    width: 100%;
+    text-align: center;
+    background: #073c2b;
+    margin-top: 35px;
+    padding: 22px 10px;
+    line-height: 2;
+}
+
+footer h3 {
+    font-size: 20px;
+    color: white;
+}
+
+footer p {
+    color: #b7e9d4;
+    font-size: 16px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .main-container {
+        padding: 20px 12px;
+    }
+
+    .exam-card {
+        padding: 25px 18px;
+        border-radius: 28px;
+    }
+
+    .hero {
+        height: 210px;
+    }
+
+    .code-window {
+        height: 175px;
+        width: 80%;
+    }
+
+    .code-text {
+        font-size: 16px;
+    }
+
+    .python-icon {
+        font-size: 85px;
+        top: 55px;
+    }
+
+    .exam-card h1 {
+        font-size: 29px;
+    }
+
+    .exam-card h2 {
+        font-size: 20px;
+    }
+
+    .exam-info {
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .description,
+    .warning-box p {
+        font-size: 15px;
+    }
+
+    .warning-box {
+        padding: 18px 13px;
+    }
+
+    .student-form input {
+        font-size: 17px;
+        padding: 17px;
+    }
+
+    footer h3 {
+        font-size: 17px;
+    }
+}
